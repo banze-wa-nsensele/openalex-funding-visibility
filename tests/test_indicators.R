@@ -9,6 +9,8 @@ stopifnot(ci[1] < 0.30, ci[2] > 0.30, ci[1] > 0, ci[2] < 1)
 # Funder links are counted from either field
 stopifnot(n_funder_links(list(funders = list(1, 2))) == 2)
 stopifnot(n_funder_links(list(grants = list(1))) == 1)
+stopifnot(n_funder_links(list(funders = list(1, 2), awards = list(1))) == 2)
+stopifnot(n_funder_links(list(awards = list(1, 2, 3))) == 3)
 stopifnot(n_funder_links(list()) == 0)
 
 # Parsing and indicator on the fixture
