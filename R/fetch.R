@@ -15,14 +15,12 @@ oa_filter <- function(country, years, domain_id = 4) {
   )
 }
 
-# Number of funder links on one work. Handles both the "funders" field and
-# the older "grants" field, so the code survives OpenAlex schema changes.
+# Number of funder links on one work. Uses the current "funders" and
+# "awards" fields, and still reads the retired "grants" field in older saved
+# responses, so the code survives OpenAlex schema changes.
 n_funder_links <- function(work) {
-  f <- work$funders
-  g <- work$grants
-  n_f <- if (is.null(f)) 0 else length(f)
-  n_g <- if (is.null(g)) 0 else length(g)
-  max(n_f, n_g)
+  n_of <- function(x) if (is.null(x)) 0 else length(x)
+  max(n_of(work$funders), n_of(work$awards), n_of(work$grants))
 }
 
 # Turn a parsed OpenAlex "results" list into a data frame.
@@ -47,7 +45,7 @@ oa_sample <- function(country, years, n = 200, seed = 2027,
     sample   = n,
     seed     = seed,
     `per-page` = min(n, 200),
-    select   = "id,publication_year,language,funders,grants"
+    select   = "id,publication_year,language,funders,awards"
   )
   if (!is.null(mailto))  query$mailto  <- mailto
   if (!is.null(api_key)) query$api_key <- api_key
